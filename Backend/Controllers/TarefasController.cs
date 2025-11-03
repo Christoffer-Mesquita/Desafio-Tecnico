@@ -5,6 +5,7 @@ using Backend.Core.Interfaces;
 using Backend.Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace Backend.Controllers;
 
@@ -16,17 +17,20 @@ public class TarefasController : BaseController
     private readonly IMapperService _mapper;
     private readonly ApplicationDbContext _context;
     private readonly INotificationService _notificationService;
+    private readonly IMemoryCache _cache;
 
     public TarefasController(
         IUnitOfWork unitOfWork, 
         IMapperService mapper, 
         ApplicationDbContext context,
-        INotificationService notificationService)
+        INotificationService notificationService,
+        IMemoryCache cache)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _context = context;
         _notificationService = notificationService;
+        _cache = cache;
     }
 
     [HttpGet]
@@ -91,6 +95,9 @@ public class TarefasController : BaseController
         await _unitOfWork.Repository<Tarefa>().AddAsync(tarefa);
         await _unitOfWork.SaveChangesAsync();
 
+        // Invalidar cache do dashboard
+        _cache.Remove("dashboard_metricas");
+
         // Notificar responsável sobre atribuição de tarefa
         if (!string.IsNullOrEmpty(tarefa.Responsavel))
         {
@@ -149,6 +156,9 @@ public class TarefasController : BaseController
         }
 
         await _context.SaveChangesAsync();
+
+        // Invalidar cache do dashboard
+        _cache.Remove("dashboard_metricas");
 
         // Notificar novo responsável se houve mudança
         if (responsavelAlterado && !string.IsNullOrEmpty(updateDto.Responsavel))
@@ -210,6 +220,9 @@ public class TarefasController : BaseController
 
         await _context.SaveChangesAsync();
 
+        // Invalidar cache do dashboard
+        _cache.Remove("dashboard_metricas");
+
         var tarefaDto = _mapper.Map<TarefaDto>(tarefa);
         return HandleResult(tarefaDto);
     }
@@ -230,6 +243,9 @@ public class TarefasController : BaseController
 
         await _unitOfWork.Repository<Tarefa>().DeleteAsync(tarefa);
         await _unitOfWork.SaveChangesAsync();
+
+        // Invalidar cache do dashboard
+        _cache.Remove("dashboard_metricas");
 
         return NoContent();
     }
