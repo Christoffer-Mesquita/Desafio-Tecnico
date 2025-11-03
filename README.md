@@ -370,18 +370,6 @@ dotnet ef database update
 ### Usuario
 - Id, Nome, Email, PasswordHash, Role, RefreshToken
 
-## 🤝 Contribuindo
-
-1. Faça um fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📄 Licença
-
-Este projeto foi desenvolvido como desafio técnico.
-
 ## 📖 Diferenciais Implementados
 
 Para mais detalhes sobre os diferenciais técnicos (Testes, JWT, SignalR, Logs, Cache), consulte o arquivo [README_DIFERENCIAIS.md](./README_DIFERENCIAIS.md).
