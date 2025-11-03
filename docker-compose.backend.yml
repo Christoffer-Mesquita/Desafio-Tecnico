@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: prova_teorica_sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=ProvaTeorica@123
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - prova_teorica_network
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: prova_teorica_backend
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=ProvaTeoricaDb;User Id=sa;Password=ProvaTeorica@123;TrustServerCertificate=true;
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    depends_on:
+      - sqlserver
+    networks:
+      - prova_teorica_network
+
+volumes:
+  sqlserver_data:
+
+networks:
+  prova_teorica_network:
+    driver: bridge
