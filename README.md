@@ -78,7 +78,7 @@ docker-compose.yml             # Orquestração Docker
 ### 1. Clonar o Repositório
 
 ```bash
-cd Backend
+cd Desafio-Tecnico
 ```
 
 ### 2. Build e Execução
