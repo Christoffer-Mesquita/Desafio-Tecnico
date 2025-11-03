@@ -385,21 +385,3 @@ Este projeto foi desenvolvido como desafio técnico.
 ## 📖 Diferenciais Implementados
 
 Para mais detalhes sobre os diferenciais técnicos (Testes, JWT, SignalR, Logs, Cache), consulte o arquivo [README_DIFERENCIAIS.md](./README_DIFERENCIAIS.md).
-
-## 🎯 Próximos Passos
-
-- [ ] Adicionar refresh token
-- [ ] Implementar rate limiting
-- [ ] Adicionar Redis ao docker-compose (cache distribuído)
-- [ ] Implementar testes de integração
-- [ ] Adicionar CI/CD pipeline
-
-## 👨‍💻 Autor
-
-Desenvolvido como parte de um desafio técnico completo.
-
----
-
-**Versão**: 1.0.0  
-**Última atualização**: Novembro 2025
-"# Desafio-Tecnico" 
