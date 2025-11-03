@@ -78,7 +78,7 @@ docker-compose.yml             # Orquestração Docker
 ### 1. Clonar o Repositório
 
 ```bash
-cd Backend
+cd Desafio-Tecnico
 ```
 
 ### 2. Build e Execução
@@ -373,6 +373,7 @@ dotnet ef database update
 ## 📖 Diferenciais Implementados
 
 Para mais detalhes sobre os diferenciais técnicos (Testes, JWT, SignalR, Logs, Cache), consulte o arquivo [README_DIFERENCIAIS.md](./README_DIFERENCIAIS.md).
+<<<<<<< HEAD
 
 ## 🎯 Próximos Passos
 
@@ -390,3 +391,5 @@ Desenvolvido como parte de um desafio técnico completo.
 
 **Versão**: 1.0.0  
 **Última atualização**: Novembro 2025
+=======
+>>>>>>> c7730949f56e781f462af17c437c01c357d484f7
